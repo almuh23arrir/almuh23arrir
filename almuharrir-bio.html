@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المحرر | Al-Muharrir</title>
+    <link href="./image/Logo.jpg" rel="icon" type="image/jpeg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #1a2744;
+        --navy-light: #243259;
+        --navy-dark: #111c33;
+        --gold: #c9a84c;
+        --gold-light: #e2c97e;
+        --cream: #f5f0e8;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Tajawal", sans-serif;
+        background: var(--navy-dark);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Background decoration */
+      body::before {
+        content: "";
+        position: fixed;
+        top: -30%;
+        left: -20%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(201, 168, 76, 0.08) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        bottom: -20%;
+        right: -20%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(26, 39, 68, 0.6) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Subtle grain overlay */
+      .grain {
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.5;
+      }
+
+      .card {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 420px;
+        margin: 40px 16px;
+        background: linear-gradient(
+          160deg,
+          var(--navy) 0%,
+          var(--navy-dark) 100%
+        );
+        border: 1px solid rgba(201, 168, 76, 0.18);
+        border-radius: 28px;
+        padding: 40px 32px 36px;
+        box-shadow:
+          0 40px 80px rgba(0, 0, 0, 0.5),
+          0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+          0 1px 0 rgba(255, 255, 255, 0.08) inset;
+        animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Gold top bar */
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 10%;
+        right: 10%;
+        height: 2px;
+        border-radius: 0 0 4px 4px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+      }
+
+      /* Logo */
+      .logo-wrap {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+        animation: fadeUp 0.7s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .logo-circle {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: var(--navy-light);
+        border: 2.5px solid var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          0 8px 30px rgba(201, 168, 76, 0.18),
+          0 2px 8px rgba(0, 0, 0, 0.4);
+        overflow: hidden;
+      }
+      .logo-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+
+      /* Name & bio */
+      .name {
+        text-align: center;
+        font-family: "Tajawal", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--cream);
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+        animation: fadeUp 0.7s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .name-en {
+        text-align: center;
+        font-family: "Playfair Display", serif;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--gold);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+        animation: fadeUp 0.7s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 auto 16px;
+        width: 70%;
+        animation: fadeUp 0.7s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .divider-line {
+        flex: 1;
+        height: 1px;
+        background: rgba(201, 168, 76, 0.25);
+      }
+      .divider-dot {
+        width: 5px;
+        height: 5px;
+        background: var(--gold);
+        border-radius: 50%;
+        opacity: 0.8;
+      }
+
+      .bio {
+        text-align: center;
+        font-size: 14px;
+        font-weight: 400;
+        color: rgba(245, 240, 232, 0.72);
+        line-height: 1.85;
+        margin-bottom: 28px;
+        animation: fadeUp 0.7s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      /* Buttons */
+      .links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .link-btn {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 20px;
+        border-radius: 14px;
+        text-decoration: none;
+        font-family: "Tajawal", sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--cream);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+      .link-btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(201, 168, 76, 0.06),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.28s;
+      }
+      .link-btn:hover {
+        border-color: rgba(201, 168, 76, 0.4);
+        background: rgba(201, 168, 76, 0.07);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      }
+      .link-btn:hover::after {
+        opacity: 1;
+      }
+      .link-btn:active {
+        transform: translateY(0);
+      }
+
+      .link-btn .icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 18px;
+      }
+      .link-btn .label {
+        flex: 1;
+      }
+      .link-btn .arrow {
+        color: rgba(201, 168, 76, 0.5);
+        font-size: 13px;
+        transition: transform 0.2s;
+      }
+      .link-btn:hover .arrow {
+        transform: translateX(-4px);
+        color: var(--gold);
+      }
+
+      .tg .icon {
+        background: rgba(0, 136, 204, 0.15);
+        color: #29b6f6;
+      }
+      .ig .icon {
+        background: rgba(225, 48, 108, 0.12);
+        color: #e1306c;
+      }
+      .wa .icon {
+        background: rgba(37, 211, 102, 0.12);
+        color: #25d366;
+      }
+      .mail .icon {
+        background: rgba(201, 168, 76, 0.12);
+        color: var(--gold);
+      }
+
+      /* Animate each button */
+      .link-btn:nth-child(1) {
+        animation: fadeUp 0.6s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .link-btn:nth-child(2) {
+        animation: fadeUp 0.6s 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .link-btn:nth-child(3) {
+        animation: fadeUp 0.6s 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .link-btn:nth-child(4) {
+        animation: fadeUp 0.6s 0.54s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      /* Footer */
+      .footer {
+        margin-top: 28px;
+        text-align: center;
+        font-size: 11px;
+        color: rgba(245, 240, 232, 0.22);
+        letter-spacing: 1px;
+        font-family: "Playfair Display", serif;
+        animation: fadeUp 0.6s 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      /* SVG Icons inline */
+      .svg-icon {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grain"></div>
+
+    <div class="card">
+      <div class="logo-wrap">
+        <div class="logo-circle">
+          <img
+            src="/mnt/user-data/uploads/Logo.jpg"
+            alt="Al-Muharrir Logo"
+            onerror="
+              this.style.display = 'none';
+              this.parentElement.innerHTML =
+                '<span style=\'font-size:38px\'>✒️</span>';
+            "
+          />
+        </div>
+      </div>
+
+      <div class="name">المحرر</div>
+      <div class="name-en">Al-Muharrir</div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-dot"></div>
+        <div class="divider-line"></div>
+      </div>
+
+      <p class="bio">
+        نحوّل أفكارك إلى كلمات تُقنع وتبيع<br />
+        كتابة إبداعية · محتوى · صياغة احترافية
+      </p>
+
+      <div class="links">
+        <!-- Telegram -->
+        <a
+          class="link-btn tg"
+          href="https://t.me/almuh23arrir"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="icon">
+            <svg
+              class="svg-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+              />
+            </svg>
+          </span>
+          <span class="label">تيليجرام</span>
+          <span class="arrow">←</span>
+        </a>
+
+        <!-- Instagram -->
+        <a
+          class="link-btn ig"
+          href="https://www.instagram.com/almuh23arrir"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="icon">
+            <svg
+              class="svg-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"
+              />
+            </svg>
+          </span>
+          <span class="label">إنستغرام</span>
+          <span class="arrow">←</span>
+        </a>
+
+        <!-- WhatsApp -->
+        <a
+          class="link-btn wa"
+          href="https://wa.me/07725028876"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="icon">
+            <svg
+              class="svg-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
+              />
+            </svg>
+          </span>
+          <span class="label">واتساب</span>
+          <span class="arrow">←</span>
+        </a>
+
+        <!-- Email -->
+        <a
+          class="link-btn mail"
+          href="mailto:ha40468005@gmail.com"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="icon">
+            <svg
+              class="svg-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+              />
+            </svg>
+          </span>
+          <span class="label">البريد الإلكتروني</span>
+          <span class="arrow">←</span>
+        </a>
+      </div>
+
+      <div class="footer">CONTENT &amp; COPYWRITING · المحرر</div>
+    </div>
+  </body>
+</html>
